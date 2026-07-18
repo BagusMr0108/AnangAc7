@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anang AC - Solusi Sejuk Rumah Impian</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            silver: '#F1F5F9', // Abu-abu sangat muda/silver lembut
+                            charcoal: '#334155', // Abu-abu gelap untuk teks
+                            darkblue: '#0F172A', // Biru tua profesional dominan
+                            midblue: '#1E293B', // Biru tua sekunder
+                            accentgreen: '#22C55E', // Hijau cerah untuk tombol aksi
+                            accentgreenhover: '#16A34A', // Hijau hover
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Efek custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1E293B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22C55E;
+        }
+    </style>
+</head>
+<body class="bg-brand-silver text-slate-800 font-sans selection:bg-brand-accentgreen selection:text-white">
+
+    <!-- TOP BAR INFO -->
+    <div class="bg-brand-darkblue text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-location-dot text-brand-accentgreen mr-1"></i> Area Layanan: Bekasi & Sekitarnya</span>
+                <span class="hidden md:inline">|</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-clock text-brand-accentgreen mr-1"></i> Senin - Minggu: 07.00 - 20.00 WIB</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:081285597625" class="hover:text-brand-accentgreen transition"><i class="fa-solid fa-phone text-brand-accentgreen mr-1"></i> 0812-8559-7625</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 bg-brand-darkblue/95 backdrop-blur-md shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="bg-gradient-to-tr from-cyan-500 to-brand-accentgreen p-2.5 rounded-xl shadow-lg shadow-cyan-500/10">
+                        <i class="fa-solid fa-wind text-white text-xl animate-pulse"></i>
+                    </div>
+                    <div>
+                        <span class="text-white font-extrabold text-xl tracking-tight block">ANANG <span class="text-brand-accentgreen">AC</span></span>
+                        <span class="text-[10px] text-slate-400 tracking-widest uppercase block -mt-1 font-semibold">Solusi Sejuk Keluarga</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#hero" class="text-slate-300 hover:text-white font-medium transition duration-200">Home</a>
+                    <a href="#keunggulan" class="text-slate-300 hover:text-white font-medium transition duration-200">Keunggulan</a>
+                    <a href="#layanan" class="text-slate-300 hover:text-white font-medium transition duration-200">Layanan</a>
+                    <a href="#wilayah" class="text-slate-300 hover:text-white font-medium transition duration-200">Cakupan</a>
+                    <a href="#testimoni" class="text-slate-300 hover:text-white font-medium transition duration-200">Testimoni</a>
+                </nav>
+
+                <!-- CTA Desktop Button -->
+                <div class="hidden md:flex items-center">
+                    <a href="#booking" class="bg-brand-accentgreen hover:bg-brand-accentgreenhover text-white font-bold py-2.5 px-6 rounded-full shadow-lg shadow-brand-accentgreen/20 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check text-sm"></i> Booking Sekarang
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none p-2 rounded-lg hover:bg-slate-800 transition" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-midblue border-t border-slate-800 px-4 pt-2 pb-6 space-y-2 transition-all">
+            <a href="#hero" class="block text-slate-300 hover:text-white hover:bg-slate-800 py-3 px-4 rounded-xl font-medium transition">Home</a>
+            <a href="#keunggulan" class="block text-slate-300 hover:text-white hover:bg-slate-800 py-3 px-4 rounded-xl font-medium transition">Keunggulan</a>
+            <a href="#layanan" class="block text-slate-300 hover:text-white hover:bg-slate-800 py-3 px-4 rounded-xl font-medium transition">Layanan</a>
+            <a href="#wilayah" class="block text-slate-300 hover:text-white hover:bg-slate-800 py-3 px-4 rounded-xl font-medium transition">Cakupan</a>
+            <a href="#testimoni" class="block text-slate-300 hover:text-white hover:bg-slate-800 py-3 px-4 rounded-xl font-medium transition">Testimoni</a>
+            <div class="pt-4 px-4">
+                <a href="#booking" class="w-full bg-brand-accentgreen hover:bg-brand-accentgreenhover text-white font-bold py-3 px-6 rounded-xl shadow-lg block text-center transition">
+                    <i class="fa-solid fa-calendar-check mr-2"></i> Booking Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative bg-gradient-to-br from-brand-darkblue via-[#1E293B] to-[#0F172A] text-white py-20 lg:py-32 overflow-hidden">
+        <!-- Background Elements / Glow effect -->
+        <div class="absolute top-1/4 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 left-10 w-96 h-96 bg-brand-accentgreen/5 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700/50 py-1.5 px-4 rounded-full text-slate-300 text-sm font-semibold tracking-wide">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accentgreen opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-accentgreen"></span>
+                        </span>
+                        Teknisi Profesional & Bergaransi di Bekasi
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Anang AC <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-brand-accentgreen">Solusi Sejuk Rumah Impian</span>
+                    </h1>
+                    <p class="text-slate-400 text-lg max-w-xl mx-auto lg:mx-0">
+                        Jangan biarkan ruangan panas merusak kenyamanan keluarga Anda. Kami hadir dengan layanan service, cuci, dan pasang AC berkualitas premium yang cepat dan terpercaya.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#booking" class="bg-brand-accentgreen hover:bg-brand-accentgreenhover text-white font-extrabold py-4 px-8 rounded-xl shadow-lg shadow-brand-accentgreen/25 hover:shadow-brand-accentgreen/40 transition-all transform hover:-translate-y-1 text-center flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-calendar-days text-lg"></i> Jadwalkan Servis Sekarang
+                        </a>
+                        <a href="https://wa.me/6281285597625" target="_blank" rel="noopener" class="bg-slate-800/80 hover:bg-slate-800 text-white font-semibold py-4 px-8 rounded-xl border border-slate-700 hover:border-slate-600 transition-all text-center flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-xl text-brand-accentgreen"></i> Hubungi via Chat
+                        </a>
+                    </div>
+
+                    <!-- Fast Trust Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-10 border-t border-slate-800 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-3xl font-extrabold text-white">7 Hari</div>
+                            <div class="text-xs text-slate-400 mt-1">Garansi Penuh</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-extrabold text-white">100%</div>
+                            <div class="text-xs text-slate-400 mt-1">Teknisi Ahli</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-extrabold text-white">Bekasi</div>
+                            <div class="text-xs text-slate-400 mt-1">Cakupan Luas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Main Frame -->
+                        <div class="relative bg-gradient-to-b from-slate-800 to-slate-900 rounded-3xl p-1 shadow-2xl border border-slate-700/50">
+                            <div class="bg-brand-darkblue rounded-[22px] overflow-hidden p-6 md:p-8 space-y-6">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Kondisi AC Anda?</span>
+                                    <span class="bg-blue-500/10 text-blue-400 text-xs px-2.5 py-1 rounded-full font-semibold">Tips Sejuk</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex gap-4 items-start p-3.5 bg-slate-800/50 rounded-xl border border-slate-700/40">
+                                        <div class="bg-red-500/10 text-red-400 p-2 rounded-lg mt-0.5">
+                                            <i class="fa-solid fa-temperature-high text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm">AC Kurang Dingin?</h4>
+                                            <p class="text-xs text-slate-400 mt-0.5">Bisa jadi karena freon berkurang atau filter tersumbat debu tebal.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4 items-start p-3.5 bg-slate-800/50 rounded-xl border border-slate-700/40">
+                                        <div class="bg-yellow-500/10 text-yellow-400 p-2 rounded-lg mt-0.5">
+                                            <i class="fa-solid fa-droplet text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm">AC Bocor Air?</h4>
+                                            <p class="text-xs text-slate-400 mt-0.5">Saluran pembuangan tersumbat lumut. Butuh flushing saluran pembuangan.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4 items-start p-3.5 bg-slate-800/50 rounded-xl border border-slate-700/40">
+                                        <div class="bg-blue-500/10 text-brand-accentgreen p-2 rounded-lg mt-0.5">
+                                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm">Pemberitahuan Garansi</h4>
+                                            <p class="text-xs text-slate-400 mt-0.5">Setiap pengerjaan di Anang AC dilindungi garansi resmi selama 7 hari.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-2 text-center text-xs text-slate-400">
+                                    <i class="fa-solid fa-shield-heart text-brand-accentgreen mr-1"></i> Kepuasan pelanggan adalah prioritas utama kami.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN UTAMA -->
+    <section id="keunggulan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-brand-accentgreen uppercase tracking-widest">Mengapa Memilih Kami?</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-brand-darkblue mt-2 leading-tight">
+                    Komitmen Kami Memberikan Kenyamanan Maksimal & Dingin Sempurna
+                </p>
+                <div class="w-16 h-1 bg-brand-accentgreen mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Keunggulan 1: Garansi 7 Hari -->
+                <div class="bg-brand-silver p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition duration-300 relative group overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-brand-accentgreen transition-all group-hover:w-3"></div>
+                    <div class="bg-white text-brand-accentgreen w-14 h-14 rounded-xl flex items-center justify-center text-2xl shadow-sm mb-6">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkblue mb-3">Garansi Penuh 7 Hari</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Kami menjamin hasil pekerjaan kami dengan garansi penuh 7 hari setelah servis. Jika ada kendala serupa, kami perbaiki tanpa tambahan biaya sepeser pun.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 2: Teknisi Berpengalaman -->
+                <div class="bg-brand-silver p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition duration-300 relative group overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-blue-600 transition-all group-hover:w-3"></div>
+                    <div class="bg-white text-blue-600 w-14 h-14 rounded-xl flex items-center justify-center text-2xl shadow-sm mb-6">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkblue mb-3">Teknisi Berpengalaman</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Seluruh teknisi kami terlatih, profesional, bersertifikat, dan ramah. Memahami berbagai jenis keluhan serta brand AC modern saat ini.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 3: Transparan & Jujur -->
+                <div class="bg-brand-silver p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition duration-300 relative group overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-cyan-600 transition-all group-hover:w-3"></div>
+                    <div class="bg-white text-cyan-600 w-14 h-14 rounded-xl flex items-center justify-center text-2xl shadow-sm mb-6">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkblue mb-3">Harga Transparan</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Kami mengedepankan kejujuran dalam diagnosa kerusakan. Seluruh rincian biaya didasarkan pada kesepakatan harga di awal sebelum pengerjaan dimulai.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 4: Fast Respon -->
+                <div class="bg-brand-silver p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition duration-300 relative group overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-indigo-600 transition-all group-hover:w-3"></div>
+                    <div class="bg-white text-indigo-600 w-14 h-14 rounded-xl flex items-center justify-center text-2xl shadow-sm mb-6">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-darkblue mb-3">Respons Cepat</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Layanan customer service kami responsif dalam menangani penjadwalan. Teknisi kami datang tepat waktu sesuai jadwal booking yang disepakati.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GRID LAYANAN (4 Jenis Layanan) -->
+    <section id="layanan" class="py-20 bg-brand-silver">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-brand-accentgreen uppercase tracking-widest">Layanan Terbaik Kami</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-brand-darkblue mt-2 leading-tight">
+                    Solusi Lengkap Perawatan AC untuk Rumah & Kantor
+                </p>
+                <div class="w-16 h-1 bg-brand-accentgreen mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Service Grid (4 Items) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Layanan 1: Cuci AC Berkala -->
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col h-full">
+                    <div class="h-48 bg-slate-200 relative overflow-hidden flex items-center justify-center">
+                        <!-- Custom Placeholder SVG for AC Washing -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900 to-brand-darkblue opacity-90 flex flex-col justify-center items-center text-white p-4">
+                            <i class="fa-solid fa-shower text-4xl text-cyan-400 mb-2"></i>
+                            <span class="text-sm font-semibold tracking-wide">Pemberbersihan Tekanan Tinggi</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-darkblue mb-2">Cuci & Pembersihan AC</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Cuci bersih unit indoor dan outdoor AC secara menyeluruh untuk menghilangkan debu, jamur, serta mengembalikan udara sejuk alami dan hemat listrik.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-brand-accentgreen font-extrabold text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Mulai Sehat</span>
+                            <a href="#booking" class="text-xs text-brand-darkblue hover:text-brand-accentgreen font-bold transition flex items-center gap-1">Pilih <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layanan 2: Isi & Tambah Freon -->
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col h-full">
+                    <div class="h-48 bg-slate-200 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900 to-brand-darkblue opacity-90 flex flex-col justify-center items-center text-white p-4">
+                            <i class="fa-solid fa-gauge-high text-4xl text-cyan-400 mb-2"></i>
+                            <span class="text-sm font-semibold tracking-wide">Pengisian R32 / R410 / R22</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-darkblue mb-2">Isi & Tambah Freon</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Pengecekan tekanan sirkulasi dan pengisian freon berkualitas agar suhu ruangan mencapai tingkat dingin optimal tanpa membebani kompresor AC.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-brand-accentgreen font-extrabold text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Dingin Maksimal</span>
+                            <a href="#booking" class="text-xs text-brand-darkblue hover:text-brand-accentgreen font-bold transition flex items-center gap-1">Pilih <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layanan 3: Perbaikan Kerusakan (Troubleshooting) -->
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col h-full">
+                    <div class="h-48 bg-slate-200 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900 to-brand-darkblue opacity-90 flex flex-col justify-center items-center text-white p-4">
+                            <i class="fa-solid fa-screwdriver-wrench text-4xl text-cyan-400 mb-2"></i>
+                            <span class="text-sm font-semibold tracking-wide">Diagnosa & Sparepart Resmi</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-darkblue mb-2">Perbaikan Kerusakan</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Mengatasi AC mati total, berisik, bocor air di indoor, modul error, penggantian kapasitor, sensor, hingga penggantian kompresor rusak.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-brand-accentgreen font-extrabold text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Garansi 7 Hari</span>
+                            <a href="#booking" class="text-xs text-brand-darkblue hover:text-brand-accentgreen font-bold transition flex items-center gap-1">Pilih <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layanan 4: Bongkar Pasang AC -->
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col h-full">
+                    <div class="h-48 bg-slate-200 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900 to-brand-darkblue opacity-90 flex flex-col justify-center items-center text-white p-4">
+                            <i class="fa-solid fa-cubes text-4xl text-cyan-400 mb-2"></i>
+                            <span class="text-sm font-semibold tracking-wide">Pemasangan Rapi & Estetik</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-darkblue mb-2">Bongkar & Pasang AC</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Pemasangan AC baru/bekas secara presisi untuk efisiensi energi. Serta pemindahan unit AC lama ke lokasi baru dengan teknik pemipaan rapi.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-brand-accentgreen font-extrabold text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Rapi & Presisi</span>
+                            <a href="#booking" class="text-xs text-brand-darkblue hover:text-brand-accentgreen font-bold transition flex items-center gap-1">Pilih <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AREA CAKUPAN -->
+    <section id="wilayah" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-brand-darkblue to-brand-midblue rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-64 h-64 bg-brand-accentgreen/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="text-brand-accentgreen font-bold text-xs uppercase tracking-widest block"><i class="fa-solid fa-map-location-dot mr-2"></i> Area Operasional</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-white leading-tight">Bekasi dan Sekitarnya</h2>
+                        <p class="text-slate-300">
+                            Kami melayani panggilan pengerjaan rumah, ruko, apartemen, kantor, kost, hingga instansi sekolah di berbagai wilayah Bekasi. Tim kami siap meluncur ke lokasi Anda dengan peralatan lengkap.
+                        </p>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 pt-4 text-slate-300 text-sm">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-accentgreen"></i> Bekasi Barat</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-accentgreen"></i> Bekasi Timur</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-accentgreen"></i> Bekasi Selatan</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-accentgreen"></i> Bekasi Utara</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-accentgreen"></i> Tambun</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-accentgreen"></i> Cibitung</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-accentgreen"></i> Grand Galaxy</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-accentgreen"></i> Summarecon Bekasi</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-accentgreen"></i> Jatiasih</div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center text-white border border-white/10 w-full max-w-sm">
+                            <i class="fa-solid fa-truck-fast text-4xl text-brand-accentgreen mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">Butuh Servis Cepat?</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-6">
+                                Lokasi Anda tidak tercantum di atas? Hubungi kami terlebih dahulu untuk memastikan jangkauan teknisi kami ke wilayah Anda.
+                            </p>
+                            <a href="https://wa.me/6281285597625" target="_blank" rel="noopener" class="bg-white text-brand-darkblue font-extrabold py-3 px-6 rounded-xl inline-flex items-center justify-center gap-2 w-full hover:bg-brand-silver transition shadow-lg">
+                                <i class="fa-brands fa-whatsapp text-lg text-green-500"></i> Tanya Jangkauan Area
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONI PELANGGAN -->
+    <section id="testimoni" class="py-20 bg-brand-silver">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-brand-accentgreen uppercase tracking-widest">Testimoni Pelanggan</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-brand-darkblue mt-2 leading-tight">
+                    Apa Kata Mereka Tentang Layanan Anang AC?
+                </p>
+                <div class="w-16 h-1 bg-brand-accentgreen mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Testi 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between relative">
+                    <div class="text-brand-accentgreen/10 text-7xl font-serif absolute top-4 right-6 pointer-events-none">“</div>
+                    <div class="relative z-10">
+                        <!-- Rating -->
+                        <div class="flex text-yellow-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+                            "AC di rumah saya tiba-tiba mati pas siang hari yang panas banget di Bekasi. Hubungi Mas Anang langsung dapet respon cepet. Teknisi dateng 1 jam kemudian, ternyata modulnya kena langsung dibetulin rapi dan dikasih garansi. Top bgt!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-slate-50">
+                        <div class="bg-gradient-to-tr from-brand-darkblue to-blue-600 w-11 h-11 rounded-full flex items-center justify-center text-white font-bold">
+                            HP
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-darkblue text-sm">Hendra Pratama</h4>
+                            <p class="text-xs text-slate-400">Pemilik Rumah - Bekasi Selatan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between relative">
+                    <div class="text-brand-accentgreen/10 text-7xl font-serif absolute top-4 right-6 pointer-events-none">“</div>
+                    <div class="relative z-10">
+                        <!-- Rating -->
+                        <div class="flex text-yellow-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+                            "Sudah langganan cuci AC rutin tiap 3 bulan di tempat mas Anang. Harganya sangat transparan, pengerjaan cuci bersih sampai ke sela-sela indoor & outdoor. Ga pernah ada bocor air lagi setelah dicuci."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-slate-50">
+                        <div class="bg-gradient-to-tr from-brand-darkblue to-cyan-500 w-11 h-11 rounded-full flex items-center justify-center text-white font-bold">
+                            RA
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-darkblue text-sm">Rina Amalia</h4>
+                            <p class="text-xs text-slate-400">Ibu Rumah Tangga - Grand Galaxy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between relative">
+                    <div class="text-brand-accentgreen/10 text-7xl font-serif absolute top-4 right-6 pointer-events-none">“</div>
+                    <div class="relative z-10">
+                        <!-- Rating -->
+                        <div class="flex text-yellow-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+                            "Saya panggil untuk bongkar pasang AC kantor cabang baru kami. Hasil kerjanya rapi banget, penempatan unit outdoor estetik, pipa ditutup rapi. Teknisi sopan dan membersihkan sisa pengerjaan."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-slate-50">
+                        <div class="bg-gradient-to-tr from-brand-darkblue to-indigo-600 w-11 h-11 rounded-full flex items-center justify-center text-white font-bold">
+                            DK
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-darkblue text-sm">Dwi Kurniawan</h4>
+                            <p class="text-xs text-slate-400">Manager Kantor - Bekasi Timur</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULIR BOOKING SECTION -->
+    <section id="booking" class="py-20 bg-white relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-brand-silver rounded-3xl p-6 sm:p-10 md:p-12 shadow-xl border border-slate-200">
+                
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs font-bold text-brand-accentgreen uppercase tracking-widest block"><i class="fa-regular fa-clock mr-1"></i> Booking Online 24/7</span>
+                    <h2 class="text-3xl font-extrabold text-brand-darkblue mt-2">Formulir Booking Servis</h2>
+                    <p class="text-slate-600 text-sm mt-2">
+                        Silakan lengkapi formulir di bawah ini. Data Anda akan terformat otomatis menjadi pesan WhatsApp untuk langsung dikirim ke tim kami.
+                    </p>
+                </div>
+
+                <!-- Formulir -->
+                <form id="bookingForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Input Nama -->
+                        <div class="space-y-2">
+                            <label for="inputNama" class="block text-sm font-semibold text-brand-darkblue">Nama Lengkap <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                                <input type="text" id="inputNama" required placeholder="Masukkan nama Anda" class="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-accentgreen focus:border-transparent transition text-slate-800 text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Input Jadwal Booking (Date/Time Picker) -->
+                        <div class="space-y-2">
+                            <label for="inputJadwal" class="block text-sm font-semibold text-brand-darkblue">Jadwal Booking <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-regular fa-calendar-days"></i>
+                                </span>
+                                <input type="datetime-local" id="inputJadwal" required class="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-accentgreen focus:border-transparent transition text-slate-800 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Alamat Lengkap -->
+                    <div class="space-y-2">
+                        <label for="inputAlamat" class="block text-sm font-semibold text-brand-darkblue">Alamat Lengkap <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute top-3.5 left-0 pl-3.5 flex items-start text-slate-400">
+                                <i class="fa-solid fa-map-pin"></i>
+                            </span>
+                            <textarea id="inputAlamat" required rows="3" placeholder="Contoh: Perumahan Indah Lestari Blok B3 No.10, Bekasi Selatan" class="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-accentgreen focus:border-transparent transition text-slate-800 text-sm"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Input Keluhan / Kebutuhan -->
+                    <div class="space-y-2">
+                        <label for="inputKeluhan" class="block text-sm font-semibold text-brand-darkblue">Keluhan / Jenis Layanan <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute top-3.5 left-0 pl-3.5 flex items-start text-slate-400">
+                                <i class="fa-solid fa-comment-medical"></i>
+                            </span>
+                            <textarea id="inputKeluhan" required rows="3" placeholder="Contoh: AC kurang dingin, butuh cuci AC 2 unit, atau AC bocor air..." class="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-accentgreen focus:border-transparent transition text-slate-800 text-sm"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Pemberitahuan Tambahan -->
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl">
+                        <div class="flex gap-3">
+                            <i class="fa-solid fa-circle-info text-blue-500 mt-0.5"></i>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Setelah klik tombol di bawah, Anda akan langsung dialihkan ke aplikasi WhatsApp di ponsel atau WhatsApp Web untuk mengirim pesan format pesanan tersebut. Silakan tekan kirim pada WhatsApp Anda.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Submit Hijau Mencolok -->
+                    <button type="submit" class="w-full bg-brand-accentgreen hover:bg-brand-accentgreenhover text-white font-extrabold py-4 px-6 rounded-xl shadow-lg shadow-brand-accentgreen/20 hover:shadow-brand-accentgreen/40 transition duration-300 flex items-center justify-center gap-3 text-lg transform active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i> Kirim Jadwal via WhatsApp
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-darkblue text-slate-400 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Col 1: About -->
+                <div class="space-y-4 md:col-span-2">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-accentgreen p-2 rounded-lg">
+                            <i class="fa-solid fa-wind text-white text-md"></i>
+                        </div>
+                        <span class="text-white font-black text-lg tracking-tight">ANANG AC</span>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-sm">
+                        Anang AC Solusi Sejuk Rumah Impian adalah penyedia jasa service, cuci, tambah freon, dan pasang AC profesional terpercaya di area Bekasi dan sekitarnya. Prioritas kami adalah kualitas dingin yang maksimal dan kepuasan Anda.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigasi</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#hero" class="hover:text-white transition">Halaman Utama</a></li>
+                        <li><a href="#keunggulan" class="hover:text-white transition">Keunggulan Layanan</a></li>
+                        <li><a href="#layanan" class="hover:text-white transition">Daftar Layanan</a></li>
+                        <li><a href="#wilayah" class="hover:text-white transition">Wilayah Operasional</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Info -->
+                <div class="space-y-3">
+                    <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kontak</h3>
+                    <div class="flex gap-3 text-sm items-start">
+                        <i class="fa-solid fa-phone text-brand-accentgreen mt-1"></i>
+                        <span>0812-8559-7625</span>
+                    </div>
+                    <div class="flex gap-3 text-sm items-start">
+                        <i class="fa-brands fa-whatsapp text-brand-accentgreen text-base mt-0.5"></i>
+                        <span>0812-8559-7625</span>
+                    </div>
+                    <div class="flex gap-3 text-sm items-start">
+                        <i class="fa-solid fa-envelope text-brand-accentgreen mt-1"></i>
+                        <span>info@anangacsolusi.com</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Area -->
+            <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy; 2026 Anang AC Solusi Sejuk Rumah Impian. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <span class="text-slate-500">Bekasi, Jawa Barat</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE NAVIGATION MENU JAVASCRIPT -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        // Tutup menu saat link di dalam mobile menu diklik
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+    </script>
+
+    <!-- WHATSAPP INTEGRATION FORM SCRIPT -->
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Ambil data input
+            const nama = document.getElementById('inputNama').value.trim();
+            const alamat = document.getElementById('inputAlamat').value.trim();
+            const keluhan = document.getElementById('inputKeluhan').value.trim();
+            const jadwalInput = document.getElementById('inputJadwal').value;
+
+            // Memformat format tanggal & waktu yang lebih mudah dibaca
+            let jadwalFormated = jadwalInput;
+            if (jadwalInput) {
+                const dateObj = new Date(jadwalInput);
+                const opsiTanggal = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const tanggalText = dateObj.toLocaleDateString('id-ID', opsiTanggal);
+                const jamText = dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+                jadwalFormated = `${tanggalText} pukul ${jamText}`;
+            }
+
+            // Nomor tujuan (081285597625 -> gunakan kode negara 62)
+            const phoneNo = "6281285597625";
+
+            // Format Teks WhatsApp
+            const textWA = `Halo, Admin *Anang AC*.\nSaya ingin melakukan booking servis AC dengan detail berikut:\n\n` +
+                           `👤 *Nama*: ${nama}\n` +
+                           `📍 *Alamat*: ${alamat}\n` +
+                           `📅 *Rencana Jadwal*: ${jadwalFormated}\n` +
+                           `🛠️ *Keluhan/Layanan*: ${keluhan}\n\n` +
+                           `Mohon dikonfirmasi jadwal kami ya. Terima kasih!`;
+
+            // URL Encode pesan
+            const urlEncodedText = encodeURIComponent(textWA);
+
+            // Buat Link WA Web / App
+            const waURL = `https://api.whatsapp.com/send?phone=${phoneNo}&text=${urlEncodedText}`;
+
+            // Arahkan ke link WhatsApp
+            window.open(waURL, '_blank');
+        });
+    </script>
+
+</body>
+</html>
